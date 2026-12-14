@@ -1,6 +1,6 @@
 // Importamos la librería Express
 const express = require('express');
-// ¡NUEVO! Librería de logging
+const morgan = require('morgan'); // ¡NUEVO! Librería de logging
 // Importamos nuestras funciones de la calculadora
 const { sumar, restar, multiplicar, dividir } = require('./calculadora');
 
@@ -13,18 +13,16 @@ const PORT = process.env.PORT || 3000;
 // --- MIDDLEWARES ---
 // Usamos 'morgan' con el formato 'combined' (estándar Apache).
 // Esto registrará automáticamente: IP, fecha, método, URL, estado, user-agent.
-// app.use(morgan('combined'));
+app.use(morgan('combined'));
 
 // --- RUTAS DE MONITORIZACIÓN (Criterio e) ---
-/**
- app.get('/health', (req, res) => {
+app.get('/health', (req, res) => {
   res.json({
     status: 'UP',
     timestamp: new Date(),
     uptime: process.uptime() // Segundos que lleva encendido el servidor
   });
 });
-*/
 
 // Definimos una ruta "Home" (/)
 app.get('/', (req, res) => {
@@ -86,7 +84,7 @@ app.get('/dividir', (req, res) => {
 
 // Definimos una ruta "mensaje" (/)
 app.get('/mensaje', (req, res) => {
-  res.send('¡Hola! Este es un mensaje desde la ruta /mensaje.');
+  res.send('Este es un mensaje de prueba 2.');
 });
 
 // Ponemos el servidor a "escuchar" en el puerto definido
